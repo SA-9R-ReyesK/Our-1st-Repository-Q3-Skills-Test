@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Page · pink</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #fef6f9;
+            color: #432e36;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 3rem;
+            background-color: #ffeef2;
+            border-bottom: 1px solid #ffd9e2;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.6rem;
+            background: linear-gradient(135deg, #b3425c, #ff99bb);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: #76505e;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            color: #d45274;
+        }
+
+        .nav-buttons .book {
+            margin-right: 15px;
+            color: #8f6373;
+            text-decoration: none;
+        }
+
+        .create-btn {
+            background-color: #ffb3c6;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            color: #402931;
+            font-weight: 600;
+        }
+
+        .hero {
+            height: 90vh;
+            background: #ffeef2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .registration-card {
+            display: flex;
+            width: 800px;
+            background: rgba(255, 225, 235, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(247, 160, 190, 0.3);
+            border: 1px solid #ffd4e2;
+        }
+
+        .left-panel {
+            width: 40%;
+            text-align: center;
+        }
+
+        .profile-placeholder {
+            width: 150px;
+            height: 150px;
+            background-color: #ffdae4;
+            color: #a14f69;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px;
+            font-size: 14px;
+            border: 3px solid #ffb7ca;
+            overflow: hidden;
+        }
+
+        .profile-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .upload-btn {
+            margin-top: 10px;
+            background-color: #ffb3c6;
+            border: none;
+            padding: 8px 12px;
+            color: #402931;
+            font-weight: 600;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .upload-btn:hover {
+            background-color: #ff9bb3;
+        }
+
+        .right-panel {
+            width: 60%;
+            padding-left: 20px;
+        }
+
+        .right-panel h1 {
+            margin-bottom: 10px;
+            color: #b84a67;
+            font-weight: 600;
+        }
+
+        .instructions {
+            font-size: 14px;
+            margin-bottom: 15px;
+            color: #7f5564;
+            border-left: 3px solid #ffb0c3;
+            padding-left: 12px;
+        }
+
+        form label {
+            display: block;
+            margin-top: 10px;
+            font-size: 14px;
+            color: #a45e75;
+            font-weight: 500;
+        }
+
+        form input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ffd3df;
+            background: #fff5f9;
+        }
+
+        form input:focus {
+            outline: none;
+            border-color: #ff94b4;
+            box-shadow: 0 0 0 2px rgba(255, 170, 200, 0.3);
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .row div {
+            flex: 1;
+        }
+
+        .terms {
+            margin-top: 15px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #734b58;
+        }
+
+        .terms input {
+            width: 18px;
+            height: 18px;
+            accent-color: #ff8da8;
+            margin: 0;
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #ffb3c6;
+            border: none;
+            color: #402931;
+            font-weight: 700;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background-color: #ff9bb3;
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #ffeaf0;
+            font-size: 14px;
+            color: #a7617a;
+            border-top: 1px solid #ffd5e2;
+        }
+
+        /* validation styles */
+        .error-msg {
+            color: #b13b4b;
+            background: #ffe8ee;
+            padding: 8px 12px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-size: 13px;
+            border: 1px solid #fbaac0;
+        }
+
+        input.error {
+            border: 2px solid #f77c94;
+            background: #ffedf2;
+        }
+
+        .success-message {
+            background: #ffdde8;
+            color: #96435f;
+            padding: 8px 12px;
+            border-radius: 5px;
+            margin-top: 10px;
+            border: 1px solid #feb5cb;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">LOGO</div>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Fare Matrix</a></li>
+            <li><a href="#">Schedule</a></li>
+            <li><a href="#">Help</a></li>
+        </ul>
+        <div class="nav-buttons">
+            <a href="#" class="book">Book Now</a>
+            <a href="#" class="create-btn">Create Account</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="registration-card">
+            <div class="left-panel">
+                <div class="profile-placeholder" id="profilePreview">
+                    Profile Image
+                </div>
+                <input type="file" id="fileInput" accept="image/*">
+                <button class="upload-btn" id="uploadBtn">Upload Photo</button>
+            </div>
+
+            <div class="right-panel">
+                <h1>REGISTRATION</h1>
+                <p class="instructions">
+                    Please fill out all required fields in the registration form with accurate information.
+                </p>
+
+                <form id="registrationForm">
+                    <label>First Name</label>
+                    <input type="text" id="firstName">
+
+                    <label>Last Name</label>
+                    <input type="text" id="lastName">
+
+                    <div class="row">
+                        <div>
+                            <label>Age</label>
+                            <input type="number" id="age">
+                        </div>
+                        <div>
+                            <label>Contact Number</label>
+                            <input type="text" id="contact">
+                        </div>
+                    </div>
+
+                    <label>Email</label>
+                    <input type="email" id="email">
+
+                    <label>Enter your username</label>
+                    <input type="text" id="username">
+
+                    <label>Enter your password</label>
+                    <input type="password" id="password">
+
+                    <div class="terms">
+                        <input type="checkbox" id="terms">
+                        <span>I accept the Terms of Use and Privacy Policy</span>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Create my account</button>
+                </form>
+                <div id="formFeedback"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        Alexander Espinosa and Kenji Reyes | Grade 9 - Ruby ©2026
+    </footer>
+
+    <script>
+        (function() {
+            const fileInput = document.getElementById('fileInput');
+            const uploadBtn = document.getElementById('uploadBtn');
+            const profilePreview = document.getElementById('profilePreview');
+            const form = document.getElementById('registrationForm');
+            const feedbackDiv = document.getElementById('formFeedback');
+
+            function handleImage(file) {
+                if (!file) return;
+
+                const maxSize = 2 * 1024 * 1024;
+                if (file.size > maxSize) {
+                    alert('File too large. Max 2MB.');
+                    return;
+                }
+
+                if (!file.type.startsWith('image/')) {
+                    alert('Please select an image.');
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    profilePreview.innerHTML = '';
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.alt = 'profile';
+                    profilePreview.appendChild(img);
+                };
+                reader.readAsDataURL(file);
+            }
+
+            uploadBtn.addEventListener('click', function() {
+                fileInput.click();
+            });
+
+            fileInput.addEventListener('change', function(e) {
+                if (e.target.files[0]) {
+                    handleImage(e.target.files[0]);
+                }
+            });
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                const firstName = document.getElementById('firstName').value.trim();
+                const lastName = document.getElementById('lastName').value.trim();
+                const ageStr = document.getElementById('age').value.trim();
+                const contact = document.getElementById('contact').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const username = document.getElementById('username').value.trim();
+                const password = document.getElementById('password').value;
+                const terms = document.getElementById('terms').checked;
+
+                document.querySelectorAll('input').forEach(i => i.classList.remove('error'));
+                let errors = [];
+
+                function markError(id) {
+                    document.getElementById(id)?.classList.add('error');
+                }
+
+                if (!firstName) {
+                    errors.push('First name is required');
+                    markError('firstName');
+                }
+
+                if (!lastName) {
+                    errors.push('Last name is required');
+                    markError('lastName');
+                }
+
+                if (!ageStr) {
+                    errors.push('Age is required');
+                    markError('age');
+                } else {
+                    const ageNum = Number(ageStr);
+                    if (!Number.isInteger(ageNum) || ageNum < 1 || ageNum > 120) {
+                        errors.push('Age must be a whole number from 1 to 120');
+                        markError('age');
+                    }
+                }
+
+                const digits = contact.replace(/\D/g, '');
+                if (!contact) {
+                    errors.push('Contact number is required');
+                    markError('contact');
+                } else if (digits.length < 7) {
+                    errors.push('Contact must have at least 7 digits');
+                    markError('contact');
+                }
+
+                if (!email) {
+                    errors.push('Email is required');
+                    markError('email');
+                } else if (!email.includes('@') || !email.includes('.')) {
+                    errors.push('Enter a valid email address');
+                    markError('email');
+                }
+
+                if (!username) {
+                    errors.push('Username is required');
+                    markError('username');
+                } else if (username.length < 4) {
+                    errors.push('Username must be at least 4 characters');
+                    markError('username');
+                }
+
+                if (!password) {
+                    errors.push('Password is required');
+                    markError('password');
+                } else if (password.length < 6) {
+                    errors.push('Password must be at least 6 characters');
+                    markError('password');
+                }
+
+                if (!terms) {
+                    errors.push('You must accept the Terms of Use');
+                }
+
+                if (errors.length > 0) {
+                    feedbackDiv.innerHTML = '<div class="error-msg">✘ ' + errors.join('<br>✘ ') + '</div>';
+                } else {
+                    const verifyCode = Math.floor(Math.random() * 900000) + 100000;
+                    const piValue = Math.round(Math.PI * 100) / 100;
+
+                    feedbackDiv.innerHTML = '<div class="success-message">✓ Welcome, ' + firstName + '!<br>Your code: ' + verifyCode + ' (π ≈ ' + piValue + ')</div>';
+
+                    setTimeout(function() {
+                        if (confirm('Reset form? (demo)')) {
+                            form.reset();
+                            profilePreview.innerHTML = 'Profile Image';
+                            feedbackDiv.innerHTML = '';
+                            document.querySelectorAll('input').forEach(i => i.classList.remove('error'));
+                        }
+                    }, 2000);
+                }
+            });
+
+            document.querySelectorAll('input').forEach(function(input) {
+                input.addEventListener('focus', function() {
+                    this.classList.remove('error');
+                });
+            });
+
+            console.log('Math methods used: floor, random, round, PI');
+        })();
+    </script>
+</body>
+</html>
